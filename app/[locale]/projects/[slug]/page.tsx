@@ -137,11 +137,11 @@ export default async function ProjectPage({
 
             {/* `metrics: null` tant qu'Aj n'a pas fourni de chiffres : aucune valeur inventée. */}
             {project.metrics && project.metrics.length > 0 ? (
-              <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3">
+              <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {project.metrics.map((metric) => (
                   <div key={metric.value}>
                     <dt className="label text-label-sm text-dim">{metric.label[key]}</dt>
-                    <dd className="m-0 mt-1 font-serif text-4xl font-semibold">{metric.value}</dd>
+                    <dd className="m-0 mt-1 whitespace-nowrap font-serif text-4xl font-semibold">{metric.value}</dd>
                   </div>
                 ))}
               </dl>

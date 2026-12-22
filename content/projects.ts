@@ -51,7 +51,7 @@ export const projects = [
     },
     stack: ['Python', 'Ollama', 'Qwen 2.5 14B Instruct', 'DuckDB', 'NVIDIA H200'],
     // Fourni par Aj : temps de réponse maximal observé.
-    metrics: [{ label: { en: 'Response time', fr: 'Temps de réponse' }, value: '< 5 s' }],
+    metrics: [{ label: { en: 'Response time', fr: 'Temps de réponse' }, value: '< 5 s' }],
     repo: null,
     demo: null,
   },
@@ -131,11 +131,39 @@ export const projects = [
     title: 'Investment Thesis Builder',
     status: 'building',
     sketch: 'chart',
-    oneLiner: { en: TODO, fr: TODO },
-    stack: [],
-    metrics: null,
+    oneLiner: {
+      en: 'Analyzes stocks and screens about 1,350 companies worldwide to build a crash-resilient portfolio.',
+      fr: 'Analyse des actions et crible environ 1 350 sociétés dans le monde pour bâtir un portefeuille résistant aux krachs.',
+    },
+    body: {
+      en: [
+        'The goal: build a long-term stock portfolio made of solid companies that hold up during crashes. The site gathers the numbers and shows verdicts criterion by criterion; the decision stays human.',
+        'On the analysis side, a company is studied from every angle: key metrics, financial statements, Piotroski F-Score, Buffett Indicator by country (World Bank data) and side-by-side comparison of up to four tickers, with CSV export. A thesis card keeps, for each stock, my hypothesis, my conviction and the analysts’ mean target, always with its source.',
+        'On the data side, the “market screener” extracts about 1,350 companies (S&P 500, Europe, Switzerland, Asia) from Yahoo Finance, with quotas per exchange, deduplication of multiple listings, caching and retries on rate-limit errors. Results are published as Parquet files on Cloudflare R2 and read by DuckDB inside the FastAPI backend.',
+        'Golden rule: missing data stays unknown, never replaced by zero. The Piotroski score and the verdicts use three-valued logic, and when two sources disagree, the site shows the range.',
+        'The verdict engine exists in Python (for the screener) and in JavaScript (for the site): a concordance test compares them on 20,000 random cases, with zero mismatches.',
+        'The hardest part: defining the theses themselves, that is, the criteria that make a company resilient. Next step: a “Resilience” profile measuring the maximum drawdown and the time to recover during the 2000, 2008, 2020 and 2022 crashes.',
+        'I design and steer the project; the code is written with Claude Code.',
+      ],
+      fr: [
+        'Le but : construire un portefeuille d’actions pour le long terme, fait de sociétés solides qui tiennent pendant les krachs. Le site rassemble les chiffres et montre des verdicts critère par critère ; la décision reste humaine.',
+        'Côté analyse, une société s’étudie sous tous les angles : indicateurs clés, états financiers, Piotroski F-Score, Buffett Indicator par pays (données Banque mondiale) et comparaison de quatre titres côte à côte, avec export CSV. Une carte de thèse garde, pour chaque titre, mon hypothèse, ma conviction et l’objectif moyen des analystes, toujours avec sa source.',
+        'Côté données, le « crible des marchés » extrait environ 1 350 sociétés (S&P 500, Europe, Suisse, Asie) depuis Yahoo Finance, avec des quotas par bourse, le dédoublonnage des cotations multiples, un cache et des reprises sur les erreurs de limite de débit. Les résultats sont publiés en Parquet sur Cloudflare R2 et lus par DuckDB dans l’API FastAPI.',
+        'Règle d’or : une donnée manquante reste inconnue, jamais remplacée par zéro. Le Piotroski et les verdicts fonctionnent en logique à trois valeurs, et quand deux sources divergent, le site affiche la fourchette.',
+        'Le moteur de verdicts existe en Python (pour le crible) et en JavaScript (pour le site) : un test de concordance les compare sur 20 000 cas aléatoires, avec zéro écart.',
+        'Le plus difficile : définir les thèses elles-mêmes, c’est-à-dire les critères qui font une société résistante. Prochaine étape : un profil « Résilience », qui mesure la baisse maximale et le temps de retour au plus haut pendant les krachs de 2000, 2008, 2020 et 2022.',
+        'Je conçois et je pilote le projet ; le code est écrit avec Claude Code.',
+      ],
+    },
+    stack: ['Python', 'FastAPI', 'pandas', 'yfinance', 'DuckDB', 'Parquet', 'Cloudflare R2', 'React', 'Docker'],
+    // Chiffres documentés dans le repo Stock-Analysis (premier passage complet du crible, 13/11/2026).
+    metrics: [
+      { label: { en: 'Companies screened', fr: 'Sociétés criblées' }, value: '≈ 1 350' },
+      { label: { en: 'Python / JS engine mismatches', fr: 'Écarts moteur Python / JS' }, value: '0 / 20 000' },
+    ],
     repo: null,
-    demo: null,
+    // Hébergement gratuit Render : premier chargement d'environ 30 s après une période d'inactivité.
+    demo: 'https://frontend-stock-dashboard.onrender.com',
   },
   {
     slug: 'budget-plus',
