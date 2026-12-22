@@ -151,7 +151,7 @@ export default async function ProjectPage({
 
         <ColorBlock>
           <div className="mx-auto max-w-prose">
-            <Sketch variant={project.status === 'shipped' ? 'chart' : 'pipeline'} className="mx-auto mb-12 text-ink" />
+            <Sketch variant={project.sketch ?? 'pipeline'} className="mx-auto mb-12 text-ink" />
             <ChapterHeading number={1} title={copy.project.notes} onYellow />
             {first ? (
               <p className="mt-8">{first}</p>

@@ -85,6 +85,34 @@ export const projects = [
     demo: null,
   },
   {
+    slug: 'domain-data-warehouse',
+    title: 'Domain Data Warehouse',
+    status: 'shipped',
+    context: 'pro',
+    oneLiner: {
+      en: 'Aggregates the mirror database every evening into clear business domains: sales, customers, purchasing, inventory.',
+      fr: 'Agrège chaque soir la base miroir en domaines métier clairs : ventes, clients, achats, stocks.',
+    },
+    body: {
+      en: [
+        'The warehouse aggregates the data of the mirror database into far more concise tables, organized into well-defined business domains: sales, customers, purchasing, inventory, and more.',
+        'It is rebuilt every evening: SQL scripts on MariaDB, run by a scheduled task.',
+        'I maintain it and extend it.',
+        'Work in progress: today, if the load crashes, everything has to be run again, which wastes a lot of time. I am building a differential version that only processes what changed and, when something fails, only reruns what was lost.',
+      ],
+      fr: [
+        "L'entrepôt agrège les données de la base miroir en tables beaucoup plus concises, rangées par domaines métier bien définis : ventes, clients, achats, stocks…",
+        'Il se reconstruit tous les soirs : des scripts SQL sur MariaDB, lancés par une tâche planifiée.',
+        'Je le maintiens et je l’étends.',
+        "Le chantier en cours : aujourd'hui, si le chargement plante, il faut tout relancer, et c'est une grosse perte de temps. Je travaille sur une version différentielle, qui ne traite que ce qui a changé et, en cas d'erreur, ne relance que ce qui a été perdu.",
+      ],
+    },
+    stack: ['MariaDB', 'SQL', 'Windows Task Scheduler'],
+    metrics: null,
+    repo: null,
+    demo: null,
+  },
+  {
     // Projet phare data engineering (plan Suisse, nov. 2026). Remplace la plateforme de logs PX4.
     slug: 'financial-reference-data',
     title: 'Financial Reference Data',
@@ -102,6 +130,7 @@ export const projects = [
     slug: 'investment-thesis',
     title: 'Investment Thesis Builder',
     status: 'building',
+    sketch: 'chart',
     oneLiner: { en: TODO, fr: TODO },
     stack: [],
     metrics: null,

@@ -27,6 +27,8 @@ export type Project = {
   status: ProjectStatus;
   /** Absent = projet perso. */
   context?: ProjectContext;
+  /** Croquis du chapitre « Notes ». Absent = pipeline. */
+  sketch?: 'pipeline' | 'chart' | 'mountain';
   oneLiner: Localized<string | Todo>;
   /** Paragraphes de la page détail. Vide = pas encore écrit. */
   body?: Localized<string[]>;
