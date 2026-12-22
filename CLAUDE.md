@@ -6,7 +6,7 @@ Construire le portfolio personnel d'Aj, data engineer.
 Le site présente deux choses au même niveau : des projets data/finance construits en public, et un parcours d'ultra-trail.
 Cible principale : recruteurs et équipes data. Le site doit se lire en 30 secondes et donner envie d'ouvrir un projet.
 
-**Discrétion** : le site et le repo sont publics. Jamais de mention d'une recherche d'emploi, d'un projet de départ, d'une destination ou d'une date de disponibilité, ni de lieu de résidence précis.
+**Discrétion** : jamais de mention d'une recherche d'emploi, d'un projet de départ, d'une destination ou d'une date de disponibilité, ni de lieu de résidence précis. Le site est en `noindex` (`robots` dans `app/layout.tsx`) : il n'apparaît pas dans les moteurs de recherche et se partage par lien direct. Ne pas retirer le `noindex` sans demande explicite d'Aj, et ne pas ajouter de `robots.txt` qui bloquerait l'exploration (les moteurs ne verraient plus le `noindex`).
 
 Référence de style : https://www.thebrowser.company/ (page d'accueil et page « values »). On reprend des **principes** (sobriété, duo serif italique + mono espacé, beaucoup de vide, blocs de couleur éditoriaux, croquis au trait, annotations au feutre), jamais un asset, un texte, un logo, une illustration ou une police de la référence. Le détail est dans « Design ».
 

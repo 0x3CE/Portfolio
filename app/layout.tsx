@@ -44,6 +44,9 @@ const marker = localFont({
 export const metadata: Metadata = {
   title: 'Aj — Data Engineer',
   description: 'Data pipelines that go the distance. Projects built in public, and an ultra-trail season.',
+  // Discrétion : le site ne doit pas apparaître dans les moteurs de recherche.
+  // Il reste accessible par lien direct. Hérité par toutes les pages.
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 export const viewport: Viewport = {
