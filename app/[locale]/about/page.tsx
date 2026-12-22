@@ -22,8 +22,7 @@ export async function generateMetadata({
 }
 
 /**
- * Qui, quoi, comment joindre. Rien d'inventé : rôle, destination, stack et envies
- * viennent de /content ; la biographie viendra quand Aj l'aura écrite.
+ * Qui, quoi, comment joindre. Tout vient de /content (profile.about, stack, envies).
  */
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -51,9 +50,28 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-prose">
           <h1 className="font-serif text-title font-semibold">{copy.about.title}</h1>
           <p className="label mt-6 text-label-sm text-dim">
-            {profile.name} · {profile.role[key]} · {profile.location}
+            {profile.name} · {profile.role[key]} · {profile.location[key]}
           </p>
           <p className="mt-6 font-serif text-[1.35rem] italic leading-snug">{copy.contact.lead}</p>
+
+          <div className="notes mt-10">
+            {profile.about.intro[key].map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          <dl className="mt-10 border-b border-fg/15">
+            {[
+              { label: copy.about.experience, value: profile.about.experience[key] },
+              { label: copy.about.education, value: profile.about.education[key] },
+              { label: copy.about.languages, value: profile.about.languages[key] },
+            ].map((row) => (
+              <div key={row.label} className="grid gap-1 border-t border-fg/15 py-3 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-4">
+                <dt className="label text-label-sm text-dim">{row.label}</dt>
+                <dd className="m-0 text-fg2">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
 
           <section className="mt-16" aria-labelledby="stack">
             <ChapterHeading number={1} title={copy.about.stack} id="stack" />

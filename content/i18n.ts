@@ -89,6 +89,9 @@ const dict = {
     calendar: { noRaces: 'No races recorded yet.' },
     about: {
       title: 'About',
+      education: 'Education',
+      experience: 'Experience',
+      languages: 'Languages',
       stack: 'Stack',
       pursuits: 'Pursuits',
       pursuitsWork: 'On the data side',
@@ -183,6 +186,9 @@ const dict = {
     calendar: { noRaces: 'Aucune course enregistrée.' },
     about: {
       title: 'À propos',
+      education: 'Formation',
+      experience: 'Expérience',
+      languages: 'Langues',
       stack: 'Stack',
       pursuits: 'Envies',
       pursuitsWork: 'Côté data',
