@@ -8,7 +8,6 @@ import type { Race } from './types';
  */
 export const races = [
   {
-    // TODO (Aj) : nom exact de la backyard.
     name: 'Backyard Ultra Toulouse',
     distanceKm: null,
     elevationM: null,
