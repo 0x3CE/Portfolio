@@ -40,6 +40,8 @@ export type Project = {
   /** `owner/name` : déclenche la mini-heatmap 12 semaines sur la carte. */
   repo: string | null;
   demo: string | null;
+  /** Précision affichée à côté du lien de démo (ex. temps de réveil d'un hébergement gratuit). */
+  demoNote?: Localized<string>;
 };
 
 export type Race = {

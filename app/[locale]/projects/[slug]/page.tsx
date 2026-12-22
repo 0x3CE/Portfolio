@@ -126,9 +126,14 @@ export default async function ProjectPage({
                       </a>
                     ) : null}
                     {project.demo ? (
-                      <a href={project.demo} className="mono-link">
-                        {copy.project.demo}
-                      </a>
+                      <span className="inline-flex flex-wrap items-baseline gap-x-2">
+                        <a href={project.demo} className="mono-link">
+                          {copy.project.demo}
+                        </a>
+                        {project.demoNote ? (
+                          <span className="font-mono text-[0.75rem] text-dim">({project.demoNote[key]})</span>
+                        ) : null}
+                      </span>
                     ) : null}
                   </span>
                 </Row>

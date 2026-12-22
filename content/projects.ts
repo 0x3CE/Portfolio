@@ -161,9 +161,10 @@ export const projects = [
       { label: { en: 'Companies screened', fr: 'Sociétés criblées' }, value: '≈ 1 350' },
       { label: { en: 'Python / JS engine mismatches', fr: 'Écarts moteur Python / JS' }, value: '0 / 20 000' },
     ],
-    repo: null,
-    // Hébergement gratuit Render : premier chargement d'environ 30 s après une période d'inactivité.
+    repo: '0x3CE/Stock-Analysis',
     demo: 'https://frontend-stock-dashboard.onrender.com',
+    // Hébergement gratuit Render : le service se met en veille.
+    demoNote: { en: 'first load ~30 s', fr: 'premier chargement ~30 s' },
   },
   {
     slug: 'budget-plus',
