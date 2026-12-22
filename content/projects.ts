@@ -113,7 +113,7 @@ export const projects = [
     demo: null,
   },
   {
-    // Projet phare data engineering (plan Suisse, nov. 2026). Remplace la plateforme de logs PX4.
+    // Projet phare data engineering.
     slug: 'financial-reference-data',
     title: 'Financial Reference Data',
     status: 'planned',

@@ -3,7 +3,7 @@ import type { Localized } from './types';
 export const profile = {
   name: 'Aj',
   role: { en: 'Data Engineer', fr: 'Data Engineer' } satisfies Localized,
-  location: { en: 'France → Switzerland', fr: 'France → Suisse' } satisfies Localized,
+  location: { en: 'France', fr: 'France' } satisfies Localized,
   /**
    * Accroche de l'accueil. `[texte](projects)` et `[texte](trail)` deviennent des liens
    * vers ces pages ; `\n` marque le retour à la ligne voulu sur grand écran.

@@ -99,7 +99,7 @@ const dict = {
     },
     contact: {
       title: 'Contact',
-      lead: 'Open to Data Engineer roles in Switzerland.',
+      lead: 'To talk data, trail, or both.',
       email: 'Email',
       github: 'GitHub',
       linkedin: 'LinkedIn',
@@ -196,7 +196,7 @@ const dict = {
     },
     contact: {
       title: 'Contact',
-      lead: 'Ouvert aux postes de Data Engineer en Suisse.',
+      lead: 'Pour parler data, trail, ou les deux.',
       email: 'E-mail',
       github: 'GitHub',
       linkedin: 'LinkedIn',

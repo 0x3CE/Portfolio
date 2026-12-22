@@ -2,9 +2,11 @@
 
 ## Mission
 
-Construire le portfolio personnel d'Aj, data engineer basé à Rodez (France) qui vise un poste de Data Engineer en Suisse.
+Construire le portfolio personnel d'Aj, data engineer.
 Le site présente deux choses au même niveau : des projets data/finance construits en public, et un parcours d'ultra-trail.
-Cible principale : recruteurs et équipes data en Suisse. Le site doit se lire en 30 secondes et donner envie d'ouvrir un projet.
+Cible principale : recruteurs et équipes data. Le site doit se lire en 30 secondes et donner envie d'ouvrir un projet.
+
+**Discrétion** : jamais de mention d'une recherche d'emploi, d'un projet de départ, d'une destination ou d'une date de disponibilité, ni de lieu de résidence précis. Le site est en `noindex` (`robots` dans `app/layout.tsx`) : il n'apparaît pas dans les moteurs de recherche et se partage par lien direct. Ne pas retirer le `noindex` sans demande explicite d'Aj, et ne pas ajouter de `robots.txt` qui bloquerait l'exploration (les moteurs ne verraient plus le `noindex`).
 
 Référence de style : https://www.thebrowser.company/ (page d'accueil et page « values »). On reprend des **principes** (sobriété, duo serif italique + mono espacé, beaucoup de vide, blocs de couleur éditoriaux, croquis au trait, annotations au feutre), jamais un asset, un texte, un logo, une illustration ou une police de la référence. Le détail est dans « Design ».
 
@@ -24,7 +26,7 @@ Référence de style : https://www.thebrowser.company/ (page d'accueil et page �
 - Tailwind CSS. Les couleurs qui suivent le thème sont des variables CSS (canaux RGB) déclarées dans `app/globals.css` et exposées dans `tailwind.config.ts` (`bg-bg`, `text-fg`, `text-fg/60`…). Pas de valeur magique dans les composants.
 - `output: 'export'` : site 100 % statique. Les données dynamiques (heatmap) sont récupérées **au build** puis figées en JSON
 - Contenu : fichiers TypeScript typés dans `/content` (pas de CMS)
-- i18n : FR + EN via `/content/i18n.ts`, routes `/en` et `/fr`. EN par défaut (cible Suisse), bascule visible dans la barre du haut
+- i18n : FR + EN via `/content/i18n.ts`, routes `/en` et `/fr`. EN par défaut, bascule visible dans la barre du haut
 - Polices **auto-hébergées** : paquets `@fontsource` chargés par `next/font/local`. Le build n'appelle aucun service de polices externe (préchargement et police de repli ajustée conservés)
 - Déploiement : Vercel ou Render (static site) + GitHub Action planifiée pour le rebuild quotidien
 - Tests visuels : Playwright (screenshots desktop 1440px + mobile 390px, thèmes sombre et clair)
