@@ -34,7 +34,15 @@ export function repoActivity(): Record<string, number[]> {
   return readJson<Record<string, number[]>>('data/repo-activity.json') ?? {};
 }
 
-/** Date du dernier build, figée dans le HTML exporté. */
+/**
+ * Date du build, `YYYY-MM-DD`, figée dans le HTML exporté. Sert de « aujourd'hui »
+ * pour le calendrier de saison et le statut des courses (rebuild quotidien).
+ */
+export function buildDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Date de la dernière synchronisation réussie des données, à défaut celle du build. */
 export function lastUpdated(): string {
   const stamp = contributions().fetchedAt;
   return (stamp ?? new Date().toISOString()).slice(0, 10);

@@ -4,10 +4,17 @@ export const profile = {
   name: 'Aj',
   role: { en: 'Data Engineer', fr: 'Data Engineer' } satisfies Localized,
   location: 'France → Suisse',
+  /**
+   * Accroche de l'accueil. `[texte](projects)` et `[texte](trail)` deviennent des liens
+   * vers ces pages ; `\n` marque le retour à la ligne voulu sur grand écran.
+   * Les deux sens de « tenir la distance » sont voulus : fiabilité et endurance.
+   */
   headline: {
-    en: 'I build data systems and run very long distances.',
-    fr: 'Je construis des systèmes de données et je cours très longtemps.',
+    en: 'I build [data pipelines](projects)\nthat go [the distance](trail).',
+    fr: 'Je construis des [pipelines de données](projects)\nqui tiennent [la distance](trail).',
   } satisfies Localized,
+  /** Texte de l'emblème circulaire : en haut, puis en bas du cercle. Court, en capitales. */
+  emblem: { top: 'Data Engineer', bottom: 'Aj · Ultra-trail' },
   stack: [
     'SQL',
     'MariaDB',

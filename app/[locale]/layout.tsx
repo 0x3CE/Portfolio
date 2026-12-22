@@ -18,14 +18,15 @@ export default async function LocaleLayout({
   const copy = t(locale as Locale);
 
   return (
-    <>
+    // `lang` porté par le conteneur : le <html> racine ne connaît pas la langue de la page.
+    <div lang={locale}>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border-2 focus:border-ink focus:bg-mustard focus:px-3 focus:py-2"
+        className="label sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-yellow focus:px-3 focus:py-2 focus:text-ink"
       >
         {copy.skipToContent}
       </a>
       {children}
-    </>
+    </div>
   );
 }

@@ -19,15 +19,23 @@ export type HeatmapWeek = (HeatmapCell | null)[];
 
 export const CELL = 11;
 export const GAP = 3;
-export const RADIUS = 2;
 export const STEP = CELL + GAP;
 export const MOBILE_WEEKS = 26;
 
-/** Papier → moutarde → teck (code) et papier → olive → sarcelle (course). */
-export const palettes: Record<HeatmapPalette, [string, string, string, string, string]> = {
-  code: ['#E4D8C0', '#EFCF86', '#D9A320', '#B4761F', '#8C4A26'],
-  run: ['#E4D8C0', '#C3CB94', '#9AA85C', '#6E7B3B', '#2E6A68'],
-};
+/** Opacité par niveau : 0 = jour vide, à peine visible ; 4 = pleine couleur. */
+const LEVEL_OPACITY = [0.08, 0.28, 0.5, 0.75, 1] as const;
+
+/**
+ * Couleur d'une case, qui suit le thème : texte principal pour le code,
+ * feutre rouge pour la course. Pas de vert GitHub. Le niveau 0 reste neutre
+ * dans les deux palettes, pour que les grilles se lisent ensemble.
+ */
+export function levelFill(palette: HeatmapPalette, level: HeatmapCell['level']): string {
+  const channel = level === 0 || palette === 'code' ? '--c-fg' : '--c-marker';
+  return `rgb(var(${channel}) / ${LEVEL_OPACITY[level]})`;
+}
+
+export const LEVELS = [0, 1, 2, 3, 4] as const;
 
 function quantile(sorted: number[], fraction: number): number {
   if (sorted.length === 0) return 0;

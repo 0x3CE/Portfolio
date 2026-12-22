@@ -17,10 +17,27 @@ import { TODO, type Project } from './types';
  *     alt: { en: 'Budget app walkthrough', fr: "Démo de l'app budget" },
  *   },
  *
- * Sans `media`, la carte retombe sur une forme pilule ou boomerang.
+ * Sans `media`, la page projet ouvre sur un croquis au trait.
+ *
+ * Ordre = ordre d'affichage. Un projet `planned` sans `body` n'a pas de page :
+ * il apparaît dans « En préparation », sans lien.
  */
 
 export const projects = [
+  {
+    // Projet phare data engineering (plan Suisse, nov. 2026). Remplace la plateforme de logs PX4.
+    slug: 'financial-reference-data',
+    title: 'Financial Reference Data',
+    status: 'planned',
+    oneLiner: {
+      en: 'Builds a reference-data platform for financial entities and instruments, from the GLEIF LEI registry and ESMA FIRDS.',
+      fr: "Construit une plateforme de données de référence financières, à partir du registre LEI de GLEIF et d'ESMA FIRDS.",
+    },
+    stack: [],
+    metrics: null,
+    repo: null,
+    demo: null,
+  },
   {
     slug: 'investment-thesis',
     title: 'Investment Thesis Builder',
@@ -56,3 +73,14 @@ export const projects = [
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
+
+/** Une page projet n'existe que si le projet a commencé ou qu'il y a quelque chose à lire. */
+export function hasPage(project: Project): boolean {
+  const written = [...(project.body?.en ?? []), ...(project.body?.fr ?? [])].some(
+    (paragraph) => paragraph.trim() !== '',
+  );
+  return project.status !== 'planned' || written;
+}
+
+/** Projets qui ont une page, dans l'ordre d'affichage. */
+export const projectsWithPage = projects.filter(hasPage);

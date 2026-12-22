@@ -2,9 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Deux thèmes : sombre (défaut) et clair. Canaux RGB pour que Tailwind puisse
+ * appliquer une opacité (`text-fg/60`). Sans JavaScript, le thème suit
+ * `prefers-color-scheme` ; avec, le choix du visiteur est mémorisé.
+ */
 @layer base {
-  :root {
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --c-bg: 27 27 27; /* #1B1B1B */
+    --c-fg: 255 255 255;
+    --c-fg2: 238 238 231; /* #EEEEE7 */
+    --c-dim: 165 165 160; /* texte secondaire, 7:1 sur le fond */
+    --c-marker: 242 86 75; /* #F2564B, feutre rouge */
+  }
+
+  [data-theme='light'] {
     color-scheme: light;
+    --c-bg: 238 238 231;
+    --c-fg: 27 27 27;
+    --c-fg2: 74 74 69;
+    --c-dim: 96 96 90; /* 5,4:1 sur le fond clair */
+    --c-marker: 190 50 38; /* plus sombre : 4,9:1 sur le fond clair */
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+      --c-bg: 238 238 231;
+      --c-fg: 27 27 27;
+      --c-fg2: 74 74 69;
+      --c-dim: 96 96 90;
+      --c-marker: 190 50 38;
+    }
   }
 
   html {
@@ -12,50 +43,62 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans text-body antialiased;
-    /* Grain très léger sur le papier : SVG noise, opacité 3,5 %. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    @apply bg-bg font-serif text-body text-fg antialiased;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
-  h1,
-  h2,
-  h3 {
-    @apply font-display;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  ::selection {
+    @apply bg-blue text-white;
   }
 
+  /* Un seul style de focus, partout : le contour pointillé. */
   :focus-visible {
-    @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-paper;
+    outline: 1px dotted currentColor;
+    outline-offset: 4px;
   }
 }
 
 @layer components {
-  /* CTA biseauté : lumière en haut-gauche, ombre en bas-droite. */
-  .btn-bevel {
-    @apply inline-block border-2 border-ink px-5 py-2.5 font-medium text-ink transition-transform;
-    box-shadow:
-      inset 2px 2px 0 rgba(255, 255, 255, 0.55),
-      inset -2px -2px 0 rgba(35, 28, 21, 0.28);
-  }
-
-  .btn-bevel:active {
-    box-shadow:
-      inset -2px -2px 0 rgba(255, 255, 255, 0.55),
-      inset 2px 2px 0 rgba(35, 28, 21, 0.28);
-    transform: translateY(1px);
-  }
-
   .shell {
-    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
   }
 
-  .marquee-track {
-    @apply flex w-max;
+  /* Libellé mono : capitales espacées. */
+  .label {
+    @apply font-mono text-label uppercase;
   }
 
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
+  /* Lien mono : texte secondaire, contour pointillé et texte plein au survol. */
+  .mono-link {
+    @apply font-mono text-label uppercase text-fg2 no-underline;
+    outline: 1px dotted transparent;
+    outline-offset: 4px;
+  }
+
+  .mono-link:hover,
+  .mono-link:focus-visible {
+    @apply text-fg;
+    outline-color: currentColor;
+  }
+
+  /* Lien dans le texte : soulignement pointillé. */
+  .prose-link {
+    color: inherit;
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .prose-link:hover,
+  .prose-link:focus-visible {
+    text-decoration-style: solid;
+    outline: none;
+  }
+
+  /* Texte long : colonne étroite, paragraphes aérés. */
+  .notes > * + * {
+    margin-top: 1.1em;
   }
 }
 
@@ -70,9 +113,5 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .marquee-track {
-    transform: none !important;
   }
 }

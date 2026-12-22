@@ -8,10 +8,10 @@ import { defaultLocale } from '@/content/i18n';
 export default function RootPage() {
   const target = `/${defaultLocale}/`;
   return (
-    <main className="shell flex min-h-screen items-center">
+    <main className="flex min-h-screen items-center justify-center">
       <meta httpEquiv="refresh" content={`0; url=${target}`} />
-      <Link className="btn-bevel bg-mustard" href={target}>
-        Continue to the site
+      <Link className="mono-link" href={target}>
+        Continue to the site →
       </Link>
     </main>
   );

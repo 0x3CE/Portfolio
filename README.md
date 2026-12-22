@@ -1,7 +1,10 @@
 # Portfolio Aj
 
-Site statique (Next.js App Router, `output: 'export'`). Toutes les règles de contenu,
-de design et de méthode sont dans [CLAUDE.md](CLAUDE.md).
+Site statique (Next.js App Router, `output: 'export'`), thème sombre et clair, FR et EN.
+Toutes les règles de contenu, de design et de méthode sont dans [CLAUDE.md](CLAUDE.md).
+
+Pages : accueil, `/projects/` (sommaire), `/projects/<slug>/` (page projet), `/trail/`
+(saison, carnet de course, code et kilomètres), `/about/` (stack, envies, contact).
 
 ## Commandes
 
@@ -11,7 +14,7 @@ npm run fetch:data                   # contributions GitHub → data/contributio
 npm run build                        # fetch:data + build + export dans out/
 INCLUDE_STYLEGUIDE=1 npm run build   # idem, avec /styleguide pour la revue
 npm run lint                         # ESLint + tsc --noEmit
-npm run shots                        # Playwright : captures 1440px et 390px dans screenshots/
+npm run shots                        # Playwright : captures 1440px et 390px, sombre et clair, dans screenshots/
 npm run import:strava -- <csv>       # export Strava -> data/training.json
 ```
 
@@ -34,11 +37,14 @@ Le build n'en exige aucune : sans token, `fetch:data` log un warning et garde
 Tout se passe dans `/content` — aucun composant à toucher.
 
 - `profile.ts` : `githubUsername`, `links.github`, `links.linkedin`, `links.email`.
-  Le `headline` est une proposition, il est remplaçable.
-- `projects.ts` : les trois `oneLiner` (un verbe + un résultat concret, une ligne, sans chiffre
-  tant qu'il n'y en a pas). `repo` au format `owner/name` active la mini-heatmap sur la carte.
-- `races.ts` : les dates des Templiers et de Menton–Nice, le nom exact de la backyard,
-  et les autres courses.
+  Le `headline` est remplaçable ; `[texte](projects)` et `[texte](trail)` y deviennent des liens.
+  `emblem` : le texte autour de l'emblème circulaire.
+- `projects.ts` : les `oneLiner` restés en `TODO` (un verbe + un résultat concret, une ligne,
+  sans chiffre tant qu'il n'y en a pas), la `stack` et le `body` de chaque projet.
+  `repo` au format `owner/name` affiche les commits récents sur la page projet.
+  Un projet `planned` sans `body` reste sans page, listé sous « En préparation ».
+- `races.ts` : le résultat de la SaintéLyon (affichée « résultat à venir » tant que
+  `status` reste `upcoming`), le nom exact de la backyard, et les autres courses.
 - `data/training.json` : généré par `npm run fetch:data` depuis Strava (voir ci-dessous).
   Tant que le fichier n'existe pas, la heatmap course ne s'affiche pas. Il peut aussi être
   écrit à la main : `{ "days": [{ "date": "2026-03-01", "value": 24 }] }`.
@@ -69,7 +75,8 @@ Ils ne sont branches sur aucun script npm et ne servent que si tu prends un abon
 ## État
 
 - [x] Scaffold, tokens, i18n, heatmap, `/styleguide`
-- [x] Sections 1 à 7 (hero, projets, activité, saison, stack, envies, contact + footer)
+- [x] Refonte « Browser Company » : thèmes sombre/clair, polices auto-hébergées,
+      accueil minimal, pages projets, trail et à propos au format « notes », 404
 - [x] Pages détail projet, FR et EN
 - [x] Heatmap commits alimentée par de vraies données (`GITHUB_TOKEN` en local)
 - [x] Heatmap course depuis l'export Strava, alignée sur les semaines des commits
