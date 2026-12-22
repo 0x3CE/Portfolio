@@ -43,8 +43,8 @@ Tout se passe dans `/content` — aucun composant à toucher.
   sans chiffre tant qu'il n'y en a pas), la `stack` et le `body` de chaque projet.
   `repo` au format `owner/name` affiche les commits récents sur la page projet.
   Un projet `planned` sans `body` reste sans page, listé sous « En préparation ».
-- `races.ts` : le résultat de la SaintéLyon (affichée « résultat à venir » tant que
-  `status` reste `upcoming`), le nom exact de la backyard, et les autres courses.
+- `races.ts` : chaque nouvelle course, et le résultat de la backyard après le 5 février 2027
+  (une course `upcoming` dont le mois est passé s'affiche « résultat à venir »).
 - `data/training.json` : généré par `npm run fetch:data` depuis Strava (voir ci-dessous).
   Tant que le fichier n'existe pas, la heatmap course ne s'affiche pas. Il peut aussi être
   écrit à la main : `{ "days": [{ "date": "2026-03-01", "value": 24 }] }`.

@@ -58,8 +58,11 @@ export default async function ProjectsIndex({ params }: { params: Promise<{ loca
                       <span className="block font-serif text-[1.35rem] font-semibold uppercase leading-tight tracking-[0.02em] group-hover:underline group-hover:decoration-dotted group-hover:decoration-2 group-hover:underline-offset-4">
                         {project.title}
                       </span>
-                      <span className="mt-2 block">
+                      <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
                         <ProjectStatusLabel status={project.status} locale={key} />
+                        {project.context === 'pro' ? (
+                          <span className="label text-label-sm text-dim">{copy.context.pro}</span>
+                        ) : null}
                       </span>
                       {oneLiner ? <span className="mt-3 block text-fg2">{oneLiner}</span> : null}
                       {project.stack.length > 0 ? (

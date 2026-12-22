@@ -18,10 +18,17 @@ export type Media =
   | { type: 'image'; src: string; alt: Localized<string> }
   | { type: 'video'; src: string; poster: string; alt: Localized<string> };
 
+/** `pro` : projet mené au travail, toujours anonymisé (règle 3). */
+export type ProjectContext = 'pro' | 'personal';
+
 export type Project = {
   slug: string;
   title: string;
   status: ProjectStatus;
+  /** Absent = projet perso. */
+  context?: ProjectContext;
+  /** Croquis du chapitre « Notes ». Absent = pipeline. */
+  sketch?: 'pipeline' | 'chart' | 'mountain';
   oneLiner: Localized<string | Todo>;
   /** Paragraphes de la page détail. Vide = pas encore écrit. */
   body?: Localized<string[]>;
@@ -33,6 +40,8 @@ export type Project = {
   /** `owner/name` : déclenche la mini-heatmap 12 semaines sur la carte. */
   repo: string | null;
   demo: string | null;
+  /** Précision affichée à côté du lien de démo (ex. temps de réveil d'un hébergement gratuit). */
+  demoNote?: Localized<string>;
 };
 
 export type Race = {
@@ -43,6 +52,10 @@ export type Race = {
   date: string | Todo;
   time: string | null;
   rank: string | null;
+  /** Course courue en relais : pas de classement individuel. */
+  relay?: boolean;
+  /** Contexte affiché sous le nom de la course (ne remplace jamais le résultat officiel). */
+  comment?: Localized<string>;
   status: RaceStatus;
   note?: Localized<string>;
 };

@@ -61,7 +61,7 @@ export function SeasonCalendar({ races, locale, now }: Props) {
               {loaded ? (
                 <ul className="mt-2 list-none space-y-1 p-0">
                   {cell.races.map((race) => (
-                    <li key={race.name} className="font-serif text-[0.9375rem] font-semibold leading-tight sm:text-base">
+                    <li key={`${race.name}-${race.date}`} className="font-serif text-[0.9375rem] font-semibold leading-tight sm:text-base">
                       {race.name}
                     </li>
                   ))}

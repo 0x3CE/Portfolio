@@ -104,6 +104,9 @@ export default async function ProjectPage({
               <Row label={copy.project.status}>
                 <ProjectStatusLabel status={project.status} locale={key} />
               </Row>
+              <Row label={copy.project.context}>
+                <span className="label text-label-sm text-fg2">{copy.context[project.context ?? 'personal']}</span>
+              </Row>
               {project.stack.length > 0 ? (
                 <Row label={copy.project.stack}>
                   <span className="font-mono text-[0.875rem] text-fg2">{project.stack.join(' · ')}</span>
@@ -123,9 +126,14 @@ export default async function ProjectPage({
                       </a>
                     ) : null}
                     {project.demo ? (
-                      <a href={project.demo} className="mono-link">
-                        {copy.project.demo}
-                      </a>
+                      <span className="inline-flex flex-wrap items-baseline gap-x-2">
+                        <a href={project.demo} className="mono-link">
+                          {copy.project.demo}
+                        </a>
+                        {project.demoNote ? (
+                          <span className="font-mono text-[0.75rem] text-dim">({project.demoNote[key]})</span>
+                        ) : null}
+                      </span>
                     ) : null}
                   </span>
                 </Row>
@@ -134,11 +142,11 @@ export default async function ProjectPage({
 
             {/* `metrics: null` tant qu'Aj n'a pas fourni de chiffres : aucune valeur inventée. */}
             {project.metrics && project.metrics.length > 0 ? (
-              <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3">
+              <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {project.metrics.map((metric) => (
                   <div key={metric.value}>
                     <dt className="label text-label-sm text-dim">{metric.label[key]}</dt>
-                    <dd className="m-0 mt-1 font-serif text-4xl font-semibold">{metric.value}</dd>
+                    <dd className="m-0 mt-1 whitespace-nowrap font-serif text-4xl font-semibold">{metric.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -148,7 +156,7 @@ export default async function ProjectPage({
 
         <ColorBlock>
           <div className="mx-auto max-w-prose">
-            <Sketch variant={project.status === 'shipped' ? 'chart' : 'pipeline'} className="mx-auto mb-12 text-ink" />
+            <Sketch variant={project.sketch ?? 'pipeline'} className="mx-auto mb-12 text-ink" />
             <ChapterHeading number={1} title={copy.project.notes} onYellow />
             {first ? (
               <p className="mt-8">{first}</p>
