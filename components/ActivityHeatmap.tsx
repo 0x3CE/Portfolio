@@ -6,12 +6,12 @@ import { formatDate, t } from '@/content/i18n';
 import {
   CELL,
   GAP,
+  LEVELS,
   MOBILE_WEEKS,
-  RADIUS,
   STEP,
   clip,
+  levelFill,
   monthTicks,
-  palettes,
   spanOf,
   toWeeks,
   total,
@@ -53,7 +53,6 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
   const ticks = useMemo(() => monthTicks(weeks), [weeks]);
   const sum = useMemo(() => total(span ? clip(days, span) : days), [days, span]);
   const dataEnd = spanOf(days)?.to ?? null;
-  const colors = palettes[palette];
 
   const [focus, setFocus] = useState<Focus>(() => lastCell(weeks));
   const [hovered, setHovered] = useState<HeatmapCell | null>(null);
@@ -102,8 +101,8 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
 
   if (weeks.length === 0) {
     return (
-      <div className="border-2 border-dashed border-ink/30 px-4 py-6">
-        <p className="font-pixel text-micro-lg uppercase tracking-wide text-ink/60">{copy.none}</p>
+      <div className="border border-dashed border-fg/30 px-4 py-6">
+        <p className="label text-label-sm text-dim">{copy.none}</p>
       </div>
     );
   }
@@ -117,8 +116,8 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
   return (
     <figure className="m-0">
       <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className="font-display text-xl font-semibold">{label}</span>
-        <span className="font-pixel text-micro-lg text-ink/70">{totalLabel}</span>
+        <span className="label">{label}</span>
+        <span className="label text-label-sm text-dim">{totalLabel}</span>
       </figcaption>
 
       {/* Mobile : 26 dernières semaines visibles, le reste au scroll. */}
@@ -140,7 +139,7 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
             {ticks.map((tick) => (
               <span
                 key={`${tick.week}-${tick.month}`}
-                className="absolute font-pixel text-micro text-ink/55"
+                className="label absolute text-[0.625rem] text-dim"
                 style={{ left: tick.week * STEP, top: 0 }}
               >
                 {monthLabel(locale, tick.month)}
@@ -164,8 +163,7 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
                     y={dayIndex * STEP}
                     width={CELL}
                     height={CELL}
-                    rx={RADIUS}
-                    fill={colors[cell.level]}
+                    style={{ fill: levelFill(palette, cell.level) }}
                   />
                 ) : null,
               ),
@@ -184,7 +182,7 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
                     role="gridcell"
                     tabIndex={focus.week === weekIndex && focus.day === dayIndex ? 0 : -1}
                     aria-label={copy.cell(cell.value, unitLabel, formatDate(locale, cell.date))}
-                    className="absolute rounded-[2px]"
+                    className="absolute"
                     style={{ left: weekIndex * STEP, top: dayIndex * STEP, width: CELL, height: CELL }}
                     onMouseEnter={() => setHovered(cell)}
                     onMouseLeave={() => setHovered(null)}
@@ -204,32 +202,32 @@ export function ActivityHeatmap({ days, unit, palette, locale, label, stale = fa
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-1.5">
-          <span className="font-pixel text-micro text-ink/70">{copy.less}</span>
-          {colors.map((color, index) => (
+          <span className="label text-[0.625rem] text-dim">{copy.less}</span>
+          {LEVELS.map((level) => (
             <span
-              key={color}
-              className="inline-block rounded-[2px]"
-              style={{ width: CELL, height: CELL, background: color }}
+              key={level}
+              className="inline-block"
+              style={{ width: CELL, height: CELL, background: levelFill(palette, level) }}
               aria-hidden="true"
-              data-level={index}
+              data-level={level}
             />
           ))}
-          <span className="font-pixel text-micro text-ink/70">{copy.more}</span>
+          <span className="label text-[0.625rem] text-dim">{copy.more}</span>
         </div>
 
-        <p className="min-h-[1.25rem] text-sm text-ink/80" aria-live="polite">
+        <p className="min-h-[1.25rem] font-mono text-[0.8125rem] text-fg2" aria-live="polite">
           {active ? copy.cell(active.value, unitLabel, formatDate(locale, active.date)) : ''}
         </p>
       </div>
 
       {span && dataEnd && dataEnd < span.to ? (
-        <p className="mt-2 font-pixel text-micro text-ink/55">
+        <p className="label mt-2 text-[0.625rem] text-dim">
           {copy.dataThrough(formatDate(locale, dataEnd))}
         </p>
       ) : null}
 
       {stale ? (
-        <p className="mt-2 font-pixel text-micro text-ink/55">{copy.stale}</p>
+        <p className="label mt-2 text-[0.625rem] text-dim">{copy.stale}</p>
       ) : null}
     </figure>
   );

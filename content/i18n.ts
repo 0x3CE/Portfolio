@@ -2,33 +2,67 @@ import type { Locale } from './types';
 
 export const defaultLocale: Locale = 'en';
 
+/**
+ * Titre de page avec annotation au feutre : `struck` est barré, `written` est écrit
+ * à la main au-dessus. Lu par les lecteurs d'écran comme `pre + written + post`.
+ */
+export type AnnotatedTitle = { pre: string; struck: string; written: string; post: string };
+
 const dict = {
   en: {
     skipToContent: 'Skip to content',
-    nav: { projects: 'Projects', activity: 'Activity', season: 'Season', contact: 'Contact' },
-    hero: { cta: 'See projects', scroll: 'Scroll' },
-    sections: {
+    theme: { label: 'Theme', toggle: 'Switch between dark and light theme' },
+    locale: { switchTo: 'Français', code: 'FR', current: 'English' },
+    nav: {
+      home: 'Home',
       projects: 'Projects',
-      projectsLead: 'Built in public. Status is stated, never implied.',
-      activity: 'Activity',
-      activityLead: 'One year of commits and kilometers, on the same grid.',
-      // Sans data/training.json, la seconde grille n'existe pas : on ne la promet pas.
-      activityLeadCodeOnly: 'One year of commits, day by day.',
-      season: 'Season',
-      seasonLead: 'Races run, training blocks, and what comes next.',
-      stack: 'Stack',
-      pursuits: 'Pursuits',
-      contact: 'Contact',
+      trail: 'Trail',
+      about: 'About',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      email: 'Email',
+      main: 'Main navigation',
+    },
+    home: { heatmapCaption: 'Commits — last 12 months' },
+    projects: {
+      title: { pre: 'Projects under ', struck: 'way', written: 'construction', post: '' },
+      lead: 'Built in public. Status is stated, never implied.',
+      inTheWorks: 'In the works',
+      empty: 'No project yet.',
     },
     status: { building: 'building', planned: 'planned', shipped: 'shipped' },
-    raceStatus: { finished: 'finished', upcoming: 'upcoming', dnf: 'DNF' },
+    raceStatus: { finished: 'finished', upcoming: 'upcoming', dnf: 'DNF', pending: 'result pending' },
     project: {
-      readMore: 'Open project',
-      repo: 'Repository',
-      demo: 'Live demo',
+      number: 'Project',
+      summary: 'In short',
+      status: 'Status',
+      stack: 'Stack',
+      links: 'Links',
+      repo: 'Code',
+      demo: 'Demo',
       back: 'All projects',
-      recentActivity: 'Last 12 weeks',
-      noDescription: 'Write-up coming.',
+      next: 'Next project',
+      notes: 'Notes',
+      recentActivity: 'Commits, last 12 weeks',
+      noDescription: 'Notes coming. This project is being built in the open.',
+    },
+    trail: {
+      title: { pre: '', struck: 'Road', written: 'Trail', post: ' log' },
+      lead: 'Races run, training blocks, and the next start line.',
+      season: 'Season',
+      races: 'Races',
+      activity: 'Code and kilometers',
+      activityLead: 'One year of commits and kilometers, week by week, on the same grid.',
+      activityLeadCodeOnly: 'One year of commits, day by day.',
+      table: {
+        date: 'Date',
+        race: 'Race',
+        distance: 'Distance',
+        elevation: 'D+',
+        time: 'Time',
+        rank: 'Rank',
+        status: 'Status',
+      },
     },
     heatmap: {
       commits: 'commits',
@@ -49,36 +83,78 @@ const dict = {
       // Formulation imposée par l'accord d'API Strava dès qu'on affiche leurs données.
       poweredByStrava: 'Powered by Strava',
     },
-    calendar: { months: 'Season 2026–2027', noRaces: 'No races recorded yet.' },
-    contact: { lead: 'Open to Data Engineer roles in Switzerland.', email: 'Email', github: 'GitHub', linkedin: 'LinkedIn' },
-    footer: { lastUpdated: 'last updated', since: 'since 2026', builtWith: 'built with SQL and long runs' },
-    locale: { switchTo: 'Français', current: 'English' },
+    calendar: { noRaces: 'No races recorded yet.' },
+    about: {
+      title: 'About',
+      stack: 'Stack',
+      pursuits: 'Pursuits',
+      pursuitsWork: 'On the data side',
+      pursuitsRun: 'On the trail side',
+    },
+    contact: {
+      title: 'Contact',
+      lead: 'Open to Data Engineer roles in Switzerland.',
+      email: 'Email',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+    },
+    footer: { lastUpdated: 'Last updated', builtWith: 'Built with SQL and long runs' },
+    notFound: { title: 'Off trail.', body: 'This page does not exist, or not anymore.', back: 'Back home' },
   },
   fr: {
     skipToContent: 'Aller au contenu',
-    nav: { projects: 'Projets', activity: 'Activité', season: 'Saison', contact: 'Contact' },
-    hero: { cta: 'Voir les projets', scroll: 'Défiler' },
-    sections: {
+    theme: { label: 'Thème', toggle: 'Basculer entre thème sombre et thème clair' },
+    locale: { switchTo: 'English', code: 'EN', current: 'Français' },
+    nav: {
+      home: 'Accueil',
       projects: 'Projets',
-      projectsLead: 'Construits en public. Le statut est annoncé, jamais sous-entendu.',
-      activity: 'Activité',
-      activityLead: 'Une année de commits et de kilomètres, sur la même grille.',
-      activityLeadCodeOnly: 'Une année de commits, jour après jour.',
-      season: 'Saison',
-      seasonLead: "Courses passées, blocs d'entraînement, et la suite.",
-      stack: 'Stack',
-      pursuits: 'Envies',
-      contact: 'Contact',
+      trail: 'Trail',
+      about: 'À propos',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      email: 'E-mail',
+      main: 'Navigation principale',
+    },
+    home: { heatmapCaption: 'Commits — 12 derniers mois' },
+    projects: {
+      title: { pre: 'Projets en ', struck: 'cours', written: 'chantier', post: '' },
+      lead: 'Construits en public. Le statut est annoncé, jamais sous-entendu.',
+      inTheWorks: 'En préparation',
+      empty: 'Aucun projet pour le moment.',
     },
     status: { building: 'en cours', planned: 'prévu', shipped: 'livré' },
-    raceStatus: { finished: 'terminée', upcoming: 'à venir', dnf: 'abandon' },
+    raceStatus: { finished: 'terminée', upcoming: 'à venir', dnf: 'abandon', pending: 'résultat à venir' },
     project: {
-      readMore: 'Ouvrir le projet',
-      repo: 'Dépôt',
+      number: 'Projet',
+      summary: 'En bref',
+      status: 'Statut',
+      stack: 'Stack',
+      links: 'Liens',
+      repo: 'Code',
       demo: 'Démo',
       back: 'Tous les projets',
-      recentActivity: '12 dernières semaines',
-      noDescription: 'Présentation à venir.',
+      next: 'Projet suivant',
+      notes: 'Notes',
+      recentActivity: 'Commits, 12 dernières semaines',
+      noDescription: 'Les notes arrivent. Ce projet se construit en public.',
+    },
+    trail: {
+      title: { pre: 'Carnet de ', struck: 'route', written: 'trail', post: '' },
+      lead: "Courses passées, blocs d'entraînement, et la prochaine ligne de départ.",
+      season: 'Saison',
+      races: 'Courses',
+      activity: 'Code et kilomètres',
+      activityLead: 'Une année de commits et de kilomètres, semaine après semaine, sur la même grille.',
+      activityLeadCodeOnly: 'Une année de commits, jour après jour.',
+      table: {
+        date: 'Date',
+        race: 'Course',
+        distance: 'Distance',
+        elevation: 'D+',
+        time: 'Temps',
+        rank: 'Classement',
+        status: 'Statut',
+      },
     },
     heatmap: {
       commits: 'commits',
@@ -98,10 +174,23 @@ const dict = {
       dataThrough: (date: string) => `Données jusqu’au ${date}`,
       poweredByStrava: 'Powered by Strava',
     },
-    calendar: { months: 'Saison 2026–2027', noRaces: 'Aucune course enregistrée.' },
-    contact: { lead: 'Ouvert aux postes de Data Engineer en Suisse.', email: 'E-mail', github: 'GitHub', linkedin: 'LinkedIn' },
-    footer: { lastUpdated: 'mis à jour le', since: 'depuis 2026', builtWith: 'construit avec du SQL et des sorties longues' },
-    locale: { switchTo: 'English', current: 'Français' },
+    calendar: { noRaces: 'Aucune course enregistrée.' },
+    about: {
+      title: 'À propos',
+      stack: 'Stack',
+      pursuits: 'Envies',
+      pursuitsWork: 'Côté data',
+      pursuitsRun: 'Côté trail',
+    },
+    contact: {
+      title: 'Contact',
+      lead: 'Ouvert aux postes de Data Engineer en Suisse.',
+      email: 'E-mail',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+    },
+    footer: { lastUpdated: 'Mis à jour le', builtWith: 'Construit avec du SQL et des sorties longues' },
+    notFound: { title: 'Hors sentier.', body: "Cette page n'existe pas, ou plus.", back: "Retour à l'accueil" },
   },
 } as const;
 
@@ -126,6 +215,6 @@ export function formatDate(locale: Locale, iso: string): string {
   if (!y) return iso;
   const month = m ? monthLabel(locale, Number(m) - 1) : null;
   if (!month) return y;
-  if (!d) return locale === 'fr' ? `${month} ${y}` : `${month} ${y}`;
+  if (!d) return `${month} ${y}`;
   return locale === 'fr' ? `${Number(d)} ${month} ${y}` : `${month} ${Number(d)}, ${y}`;
 }
