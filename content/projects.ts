@@ -56,6 +56,35 @@ export const projects = [
     demo: null,
   },
   {
+    slug: 'data-mcp-server',
+    title: 'Internal Data MCP Server',
+    status: 'building',
+    context: 'pro',
+    oneLiner: {
+      en: "Gives AI assistants read access to the company's core data: sales, purchasing, accounting and inventory.",
+      fr: "Donne aux assistants IA un accès en lecture aux données clés de l'entreprise : ventes, achats, comptabilité et stocks.",
+    },
+    body: {
+      en: [
+        "The goal: query the company's core data (sales, purchasing, accounting, inventory) straight from an AI assistant, through the MCP protocol.",
+        'Security comes first: parameterized queries, dedicated read-only views, permissions checked tool by tool, and an audit log of every call.',
+        'The roadmap: a pilot with the data team, then a company-wide rollout with OAuth 2.1 authentication.',
+        'I am building it with a colleague.',
+      ],
+      fr: [
+        "L'objectif : pouvoir interroger les principales données de l'entreprise (ventes, achats, comptabilité, stocks) directement depuis un assistant IA, grâce au protocole MCP.",
+        "La sécurité passe avant tout : requêtes paramétrées, vues dédiées en lecture seule, droits vérifiés outil par outil, et journal d'audit de chaque appel.",
+        "La feuille de route : un pilote avec l'équipe data, puis un déploiement à toute l'entreprise, avec une authentification OAuth 2.1.",
+        'Je mène ce projet en binôme avec un collègue.',
+      ],
+    },
+    // Stack à compléter quand elle sera arrêtée (transport, auth, hébergement, clients IA).
+    stack: ['Python', 'MCP'],
+    metrics: null,
+    repo: null,
+    demo: null,
+  },
+  {
     // Projet phare data engineering (plan Suisse, nov. 2026). Remplace la plateforme de logs PX4.
     slug: 'financial-reference-data',
     title: 'Financial Reference Data',
