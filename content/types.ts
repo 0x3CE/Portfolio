@@ -52,6 +52,10 @@ export type Race = {
   date: string | Todo;
   time: string | null;
   rank: string | null;
+  /** Course courue en relais : pas de classement individuel. */
+  relay?: boolean;
+  /** Contexte affiché sous le nom de la course (ne remplace jamais le résultat officiel). */
+  comment?: Localized<string>;
   status: RaceStatus;
   note?: Localized<string>;
 };

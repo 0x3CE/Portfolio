@@ -64,6 +64,7 @@ const dict = {
         time: 'Time',
         rank: 'Rank',
         status: 'Status',
+        relay: 'relay',
       },
     },
     heatmap: {
@@ -158,6 +159,7 @@ const dict = {
         time: 'Temps',
         rank: 'Classement',
         status: 'Statut',
+        relay: 'relais',
       },
     },
     heatmap: {
