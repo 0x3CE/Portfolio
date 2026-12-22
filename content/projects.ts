@@ -25,6 +25,37 @@ import { TODO, type Project } from './types';
 
 export const projects = [
   {
+    slug: 'internal-docs-assistant',
+    title: 'Internal Docs Assistant (RAG)',
+    status: 'building',
+    context: 'pro',
+    oneLiner: {
+      en: 'Answers customer-service questions from internal documentation in seconds, using a self-hosted LLM.',
+      fr: 'Répond en quelques secondes aux questions du service client à partir de la documentation interne, avec un LLM hébergé sur place.',
+    },
+    body: {
+      en: [
+        'To answer a customer, the support team first had to dig the right information out of the internal documentation.',
+        'I built a Python web app that queries this documentation with RAG. It relies on a DuckDB database, and an LLM (Qwen 2.5 14B Instruct, served by Ollama) writes the answer from the retrieved passages. Everything runs on one of the company’s H200 GPUs: no data leaves the building.',
+        'The tool goes beyond search: it helps draft reply emails and surfaces statistics on the customers who come back most often.',
+        'It is in production with a pilot group, answering in under 5 seconds even for the longest requests. Next step: scaling it up to open it to more than 500 users.',
+        'I designed and built it on my own, with Claude as a coding assistant.',
+      ],
+      fr: [
+        'Pour répondre à un client, le service client devait d’abord retrouver la bonne information dans la documentation interne.',
+        'J’ai construit une application web en Python qui interroge cette documentation par RAG. Elle s’appuie sur une base DuckDB, et un LLM (Qwen 2.5 14B Instruct, servi par Ollama) rédige la réponse à partir des passages retrouvés. Tout tourne sur un GPU H200 de l’entreprise : aucune donnée ne sort.',
+        'L’outil va plus loin que la recherche : il aide à rédiger les e-mails de réponse et sort des statistiques sur les clients qui reviennent le plus souvent.',
+        'Il est en production auprès d’un groupe pilote, avec des réponses en moins de 5 secondes, même pour les demandes les plus longues. Prochaine étape : la montée en charge, pour l’ouvrir à plus de 500 utilisateurs.',
+        'Je l’ai conçu et développé seul, avec Claude comme assistant de code.',
+      ],
+    },
+    stack: ['Python', 'Ollama', 'Qwen 2.5 14B Instruct', 'DuckDB', 'NVIDIA H200'],
+    // Fourni par Aj : temps de réponse maximal observé.
+    metrics: [{ label: { en: 'Response time', fr: 'Temps de réponse' }, value: '< 5 s' }],
+    repo: null,
+    demo: null,
+  },
+  {
     // Projet phare data engineering (plan Suisse, nov. 2026). Remplace la plateforme de logs PX4.
     slug: 'financial-reference-data',
     title: 'Financial Reference Data',

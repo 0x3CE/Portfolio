@@ -18,10 +18,15 @@ export type Media =
   | { type: 'image'; src: string; alt: Localized<string> }
   | { type: 'video'; src: string; poster: string; alt: Localized<string> };
 
+/** `pro` : projet mené au travail, toujours anonymisé (règle 3). */
+export type ProjectContext = 'pro' | 'personal';
+
 export type Project = {
   slug: string;
   title: string;
   status: ProjectStatus;
+  /** Absent = projet perso. */
+  context?: ProjectContext;
   oneLiner: Localized<string | Todo>;
   /** Paragraphes de la page détail. Vide = pas encore écrit. */
   body?: Localized<string[]>;

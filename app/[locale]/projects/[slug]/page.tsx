@@ -104,6 +104,9 @@ export default async function ProjectPage({
               <Row label={copy.project.status}>
                 <ProjectStatusLabel status={project.status} locale={key} />
               </Row>
+              <Row label={copy.project.context}>
+                <span className="label text-label-sm text-fg2">{copy.context[project.context ?? 'personal']}</span>
+              </Row>
               {project.stack.length > 0 ? (
                 <Row label={copy.project.stack}>
                   <span className="font-mono text-[0.875rem] text-fg2">{project.stack.join(' · ')}</span>

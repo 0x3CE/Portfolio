@@ -31,9 +31,11 @@ const dict = {
       empty: 'No project yet.',
     },
     status: { building: 'building', planned: 'planned', shipped: 'shipped' },
+    context: { pro: 'Work project, anonymized', personal: 'Personal project' },
     raceStatus: { finished: 'finished', upcoming: 'upcoming', dnf: 'DNF', pending: 'result pending' },
     project: {
       number: 'Project',
+      context: 'Context',
       summary: 'In short',
       status: 'Status',
       stack: 'Stack',
@@ -123,9 +125,11 @@ const dict = {
       empty: 'Aucun projet pour le moment.',
     },
     status: { building: 'en cours', planned: 'prévu', shipped: 'livré' },
+    context: { pro: 'Projet pro, anonymisé', personal: 'Projet perso' },
     raceStatus: { finished: 'terminée', upcoming: 'à venir', dnf: 'abandon', pending: 'résultat à venir' },
     project: {
       number: 'Projet',
+      context: 'Cadre',
       summary: 'En bref',
       status: 'Statut',
       stack: 'Stack',
